@@ -94,7 +94,7 @@ function Figures() {
         <Stat label="Readers" value="12.4k" delta="+8%" trend="up" emphasis />
         <Stat label="Chapters" value="11" delta="+1" trend="up" />
       </div>
-      <ChartContainer config={CONFIG} className="aspect-auto h-40 w-full">
+      <ChartContainer config={CONFIG} className="w-full [--chart-h:8rem]">
         <BarChart data={READS} margin={{ top: 8, left: 4, right: 4 }}>
           <XAxis dataKey="month" tickLine={false} axisLine={false} />
           <ChartTooltip content={<ChartTooltipContent />} />
