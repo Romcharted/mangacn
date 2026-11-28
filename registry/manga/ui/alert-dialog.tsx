@@ -16,7 +16,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 import { buttonClassName } from "@/components/ui/manga/button"
-import { FocusFlash, ImpactLines, withImpact } from "@/lib/manga/gestures"
+import { FocusFlash, ImpactLines, withDecor, withImpact } from "@/lib/manga/gestures"
 
 /*
  * Like Dialog: a case (G1) that pops in over three steps (G5); `flash` adds a halo of lines. The veil comes
@@ -82,8 +82,7 @@ function AlertDialogAction({ tone = "default", className, children, onClick, ...
       onClick={withImpact(onClick as never) as never}
       {...props}
     >
-      {children}
-      <ImpactLines />
+      {withDecor(children, <ImpactLines />, (props as { asChild?: boolean }).asChild)}
     </ShadcnAlertDialogAction>
   )
 }

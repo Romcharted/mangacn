@@ -5,7 +5,7 @@ import { cn } from "cn"
 
 import { ToggleGroup as ShadcnToggleGroup, ToggleGroupItem as ShadcnToggleGroupItem } from "@/components/ui/toggle-group"
 import { toggleClassName, type ToggleSize, type ToggleVariant } from "@/components/ui/manga/toggle"
-import { ImpactLines, withImpact } from "@/lib/manga/gestures"
+import { ImpactLines, withDecor, withImpact } from "@/lib/manga/gestures"
 
 type ShadcnGroupProps = React.ComponentProps<typeof ShadcnToggleGroup>
 type ShadcnItemProps = React.ComponentProps<typeof ShadcnToggleGroupItem>
@@ -66,8 +66,7 @@ function ToggleGroupItem({ className, variant, size, onClick, children, ...props
       onClick={withImpact(onClick) as ShadcnItemProps["onClick"]}
       {...props}
     >
-      <ImpactLines />
-      {children}
+      {withDecor(children, <ImpactLines />, (props as { asChild?: boolean }).asChild)}
     </ShadcnToggleGroupItem>
   )
 }

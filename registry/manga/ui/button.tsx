@@ -4,7 +4,7 @@ import * as React from "react"
 import { cn } from "cn"
 
 import { Button as ShadcnButton } from "@/components/ui/button"
-import { ImpactLines, withImpact } from "@/lib/manga/gestures"
+import { ImpactLines, withDecor, withImpact } from "@/lib/manga/gestures"
 
 type ShadcnProps = React.ComponentProps<typeof ShadcnButton>
 
@@ -180,10 +180,16 @@ function Button({
       onClick={handleClick}
       {...props}
     >
-      {variant === "shout" && <ShoutFocus />}
-      <ImpactLines offset={variant === "shout" ? "far" : "normal"} />
-      {loading && <Spinner />}
-      {children}
+      {withDecor(
+        children,
+        <>
+          {variant === "shout" && <ShoutFocus />}
+          <ImpactLines offset={variant === "shout" ? "far" : "normal"} />
+          {loading && <Spinner />}
+        </>,
+        // Radix's asChild (not in Base UI's types, so read loosely): the decorations go inside the child
+        (props as { asChild?: boolean }).asChild,
+      )}
     </ShadcnButton>
   )
 }

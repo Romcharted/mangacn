@@ -4,7 +4,7 @@ import * as React from "react"
 import { cn } from "cn"
 
 import { Toggle as ShadcnToggle } from "@/components/ui/toggle"
-import { ImpactLines, withImpact } from "@/lib/manga/gestures"
+import { ImpactLines, withDecor, withImpact } from "@/lib/manga/gestures"
 
 type ShadcnProps = React.ComponentProps<typeof ShadcnToggle>
 
@@ -59,8 +59,7 @@ function Toggle({ variant = "default", size = "default", className, children, on
       onClick={withImpact(onClick) as ShadcnProps["onClick"]}
       {...props}
     >
-      <ImpactLines />
-      {children}
+      {withDecor(children, <ImpactLines />, (props as { asChild?: boolean }).asChild)}
     </ShadcnToggle>
   )
 }

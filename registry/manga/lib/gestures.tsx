@@ -35,6 +35,23 @@ export function withImpact<E extends React.SyntheticEvent>(handler?: (event: E) 
   }
 }
 
+/**
+ * Children with decorations drawn inside the control (impact lines, a spinner…). With `asChild` (Radix), the
+ * Slot needs a single element: the decorations then go inside that element, before its own children.
+ * Base UI's `render` and plain children need nothing special.
+ */
+export function withDecor(children: React.ReactNode, decor: React.ReactNode, asChild?: boolean) {
+  if (asChild && React.isValidElement<{ children?: React.ReactNode }>(children)) {
+    return React.cloneElement(children, undefined, decor, children.props.children)
+  }
+  return (
+    <>
+      {decor}
+      {children}
+    </>
+  )
+}
+
 function lines(flip: boolean) {
   return (
     <svg
