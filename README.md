@@ -41,6 +41,9 @@ Where files go:
 - manga pieces (speech bubble, screentone, speed lines, panels…): `components/manga/<name>.tsx`;
 - the gestures: `lib/manga/gestures.tsx`.
 
+If the CLI asks whether to overwrite a component you already have (`components/ui/button.tsx`…), answer **No**:
+the manga wrapper uses your version as it is.
+
 Then import from the manga folder:
 
 ```tsx
