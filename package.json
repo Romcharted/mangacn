@@ -17,7 +17,9 @@
     "check:sizes": "node scripts/check-sizes.mjs",
     "review": "npm run build && vite preview --port 5198 --strictPort",
     "check:items": "node scripts/check-items.mjs",
-    "check:site": "node scripts/check-site.mjs"
+    "check:site": "node scripts/check-site.mjs",
+    "test:install": "node scripts/test-install.mjs",
+    "test": "npm run check && npm run test:install"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

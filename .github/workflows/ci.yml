@@ -1,0 +1,65 @@
+name: CI
+
+# Builds the site and the registry, checks every item, then installs the registry in fresh Vite + shadcn
+# projects (Radix and Base UI) to prove it works as a user gets it. The site itself is deployed by Coolify
+# (docs/deploy.md), not from here.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Browser for the checks
+        run: npx playwright-core install --with-deps chromium
+      - run: npm run build
+      - name: Generated files are in sync
+        run: |
+          git diff --exit-code registry.json README.md site/public/llms.txt || (echo "Generated files are out of sync. Run npm run sync and commit." && exit 1)
+      - run: npm run check
+      - uses: actions/upload-artifact@v7
+        with:
+          name: registry
+          path: site/dist/r
+          retention-days: 3
+
+  install:
+    name: Install test (${{ matrix.lib }})
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lib: [radix, base]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Browser for the render checks
+        run: npx playwright-core install --with-deps chromium
+      - uses: actions/download-artifact@v8
+        with:
+          name: registry
+          path: site/dist/r
+      - run: npm run test:install -- --lib ${{ matrix.lib }}
