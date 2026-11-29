@@ -4,47 +4,36 @@
 redraws your shadcn/ui components in ink and screentone: black and white, sharp lines, tones instead of grey,
 speed lines, and one accent colour you choose.
 
-[Showcase](https://mangacn.romain-sonnet.fr/) ·
-[Grammar](https://mangacn.romain-sonnet.fr/docs/grammar) ·
+[![CI](https://github.com/Romcharted/mangacn/actions/workflows/ci.yml/badge.svg)](https://github.com/Romcharted/mangacn/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Romcharted/mangacn?label=release)](https://github.com/Romcharted/mangacn/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-black)](LICENSE)
+
+**Site: [mangacn.romain-sonnet.fr](https://mangacn.romain-sonnet.fr/)** ·
+[Docs](https://mangacn.romain-sonnet.fr/docs) ·
+[Components](https://mangacn.romain-sonnet.fr/docs/components) ·
 [Examples](https://mangacn.romain-sonnet.fr/examples) ·
 [llms.txt](https://mangacn.romain-sonnet.fr/llms.txt)
 
-[![The mangacn showcase: “shadcn/ui, inked like a manga.” next to a page of three panels](docs/hero.png)](https://mangacn.romain-sonnet.fr/)
+<a href="https://mangacn.romain-sonnet.fr/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.png" />
+    <img src="docs/hero.png" alt="The mangacn site: “shadcn/ui, inked like a manga.” next to a manga page of a girl in goggles, a sleeping cat and a “Hit me!” burst" />
+  </picture>
+</a>
 
-It does not fork shadcn. Each restyled component is a thin file that imports **your** shadcn component, adds
-classes and `data-*` attributes, and re-exports it with the same props. It works whether your shadcn project
-is built on Radix or on Base UI.
+mangacn does not fork shadcn. Each restyled component is a thin file that imports **your** shadcn component,
+adds classes and `data-*` attributes, and re-exports it with the same props. So it works whether your project is
+built on Radix or on Base UI, and your own fixes to a shadcn component carry over.
 
-![A button is hit and answers “DON!”, a landing page jumps to its pricing and switches billing, an AI chat types its answer, then a catalog changes shelf and finds a title](docs/demo.gif)
+![The “Hit me!” button is hit twice and the page flashes to its negative with a “DON!”, then three examples (an AI chat, a landing page, a catalog) and the Speech Bubble page](docs/demo.gif)
 
-## Install
+## Quick start
 
-In a project already set up with shadcn (`npx shadcn@latest init`), one command:
+In a React project already set up with shadcn (`npx shadcn@latest init`):
 
 ```bash
 npx shadcn@latest add Romcharted/mangacn/button
 ```
-
-That installs the manga Button and everything it needs: `base` (tokens, screentone utilities, stepped
-animations), `gestures` (impact and flash primitives) and three fonts under the SIL Open Font License:
-Atkinson Hyperlegible Next (reading), Patrick Hand SC (lettering) and Dela Gothic One (sound effects, katakana
-included). Add several items at once by listing them:
-
-```bash
-npx shadcn@latest add Romcharted/mangacn/dialog Romcharted/mangacn/tabs Romcharted/mangacn/speech-bubble
-```
-
-Where files go:
-
-- restyled shadcn components: `components/ui/manga/<name>.tsx` (your `ui` alias + `/manga`); each one wraps
-  your own `components/ui/<name>`, which the CLI adds if it is missing;
-- manga pieces (speech bubble, screentone, speed lines, panels…): `components/manga/<name>.tsx`;
-- the gestures: `lib/manga/gestures.tsx`.
-
-If the CLI asks whether to overwrite a component you already have (`components/ui/button.tsx`…), answer **No**:
-the manga wrapper uses your version as it is.
-
-Then import from the manga folder:
 
 ```tsx
 import { Button } from "@/components/ui/manga/button"
@@ -54,12 +43,76 @@ export function Cta() {
 }
 ```
 
-Browse the catalogue from the CLI:
+That one command brings the manga Button and only what it needs: `base` (tokens, screentone utilities, stepped
+animations), `gestures` (impact and flash primitives) and three fonts under the SIL Open Font License, installed
+from npm: Atkinson Hyperlegible Next (reading), Patrick Hand SC (lettering) and Dela Gothic One (sound effects,
+katakana included).
+
+## Install
+
+**One item, or several at once:**
 
 ```bash
-npx shadcn@latest list Romcharted/mangacn
-npx shadcn@latest search Romcharted/mangacn --query bubble
+npx shadcn@latest add Romcharted/mangacn/dialog Romcharted/mangacn/tabs Romcharted/mangacn/speech-bubble
 ```
+
+**From the site, with a namespace.** Add the registry to `components.json`, then use `@mangacn/<item>`:
+
+```json
+{
+  "registries": {
+    "@mangacn": "https://mangacn.romain-sonnet.fr/r/{name}.json"
+  }
+}
+```
+
+```bash
+npx shadcn@latest add @mangacn/button
+npx shadcn@latest search @mangacn --query bubble
+```
+
+A direct address works too: `npx shadcn@latest add https://mangacn.romain-sonnet.fr/r/button.json`.
+
+**Where files go:**
+
+- restyled shadcn components: `components/ui/manga/<name>.tsx` (your `ui` alias + `/manga`); each one wraps your
+  own `components/ui/<name>`, which the CLI adds if it is missing;
+- manga pieces (speech bubble, screentone, speed lines, panels…): `components/manga/<name>.tsx`;
+- full interfaces: `components/manga/blocks/<name>.tsx`;
+- the gestures: `lib/manga/gestures.tsx`.
+
+If the CLI asks whether to overwrite a component you already have (`components/ui/button.tsx`…), answer **No**:
+the manga wrapper uses your version as it is.
+
+## Use
+
+Same props as shadcn, plus a few manga ones (`variant="shout"`, `tone`, `loading`…). Composition works the way
+your library does it:
+
+```tsx
+// Radix: asChild
+<Button asChild>
+  <a href="/chapters/1">Read chapter 1</a>
+</Button>
+
+// Base UI: render
+<Button render={<a href="/chapters/1" />} nativeButton={false}>
+  Read chapter 1
+</Button>
+```
+
+Each item's page on the site has a live preview, its props and the code to copy.
+
+## Works with
+
+| Project | Covered by |
+| --- | --- |
+| Vite + shadcn, **Radix** | CI on every push: Button alone, then all 128 items; typecheck, build, render |
+| Vite + shadcn, **Base UI** | CI on every push: same test |
+| Laravel React starter kit (Inertia, Radix) | Tested by hand: Button with an Inertia `<Link>` through `asChild` |
+| Next.js | Any shadcn project works; see Known issues for Yonkoma at hydration |
+
+React 19, Tailwind CSS v4, shadcn CLI 4.
 
 ## Components
 
@@ -237,6 +290,12 @@ npx shadcn@latest search Romcharted/mangacn --query bubble
 
 <!-- items:end -->
 
+## Examples
+
+Fourteen full interfaces ship as `registry:block` items: a dashboard, a task board, an AI chat, two landing
+pages, five auth screens, a manga reader, an author site, a catalog and a developer portfolio. See them running
+with their code at [mangacn.romain-sonnet.fr/examples](https://mangacn.romain-sonnet.fr/examples).
+
 ## The grammar
 
 Every component draws its motion from the same eight gestures, written once in `base`: case (G1), flat (G2),
@@ -249,45 +308,57 @@ rules.
 
 - Dark mode uses shadcn's `.dark` class: the negative of the page.
 - One accent colour, `--mg-accent` (stamp red by default). Presets: `data-accent="indigo"`, `"pine"`, `"ochre"`.
-- Manga reading order: `data-reading="rtl"` on `<html>` and the `reading-rtl:` variant flip panels and
-  bubbles right to left; text stays left to right. Writing direction (`dir="rtl"`) is supported separately.
+- Manga reading order: `data-reading="rtl"` on `<html>` and the `reading-rtl:` variant flip panels and bubbles
+  right to left; text stays left to right. Writing direction (`dir="rtl"`) is supported separately.
 
 ## Use with AI assistants
 
 - **llms.txt** lists every item with its install command, main props and a minimal example:
-  `https://mangacn.romain-sonnet.fr/llms.txt`.
-- **shadcn MCP server.** The MCP server reads the registries declared in `components.json`. Add a namespace
-  that points at the JSON files this repo publishes:
-
-  ```json
-  {
-    "registries": {
-      "@mangacn": "https://mangacn.romain-sonnet.fr/r/{name}.json"
-    }
-  }
-  ```
-
-  Then set up the server for your assistant and restart it:
+  [mangacn.romain-sonnet.fr/llms.txt](https://mangacn.romain-sonnet.fr/llms.txt).
+- **shadcn MCP server.** With the `@mangacn` namespace above in `components.json`, set up the server for your
+  assistant and restart it:
 
   ```bash
   npx shadcn@latest mcp init --client claude   # or cursor, vscode, codex, opencode
   ```
 
-  Try: “Show me the components in the mangacn registry”, “Add the mangacn dialog and tabs”. With the
-  namespace set, `npx shadcn@latest add @mangacn/<item>` works too.
+  Try: “Show me the components in the mangacn registry”, “Add the mangacn dialog and tabs”.
 
 ## Develop
 
+Node 22 or later.
+
 ```bash
 npm install
-npm run dev        # showcase
-npm run build      # sync base CSS, llms.txt and this README's list; typecheck; build the site and r/*.json
-npm run review     # build, then serve the built site on http://localhost:5198 (to review it as it will be online)
-npm run shots      # screenshots of the built site (light and dark)
-npm run check      # every item complete: files, meta, llms.txt, README, built JSON, demo
+npm run dev            # the site, with hot reload
+npm run build          # sync, typecheck, build the site, its static pages and r/*.json
+npm run review         # build, then serve the built site on http://localhost:5198
+npm run check          # every item complete, every page of the built site renders
+npm run test:install   # fresh Vite projects (Radix and Base UI) install the built registry and render it
+npm test               # check + test:install
+npm run shots          # screenshots of the built site (light and dark)
+npm run media          # this README's pictures (docs/hero*.png, docs/demo.gif) from the built site
 ```
 
-See [AGENTS.md](AGENTS.md) for conventions, how to add a component, and the style rules.
+The site is a single-page app; `npm run build` also writes one HTML page per address
+(`scripts/prerender.mjs`) with its own title, description, structured data and text, plus `sitemap.xml` and
+`robots.txt`, so search engines and AI crawlers read every page. See [AGENTS.md](AGENTS.md) for conventions and
+the style rules, and [CONTRIBUTING.md](CONTRIBUTING.md) to send a change.
+
+## Releases
+
+Changes are listed in [CHANGELOG.md](CHANGELOG.md); each version is a tag `vX.Y.Z` and a
+[GitHub release](https://github.com/Romcharted/mangacn/releases). Items install from `main`, so a release marks a
+tested state of it. To release (maintainers):
+
+```bash
+npm run release -- 0.2.0                 # CHANGELOG [Unreleased] → [0.2.0], version in package.json
+git commit -am "chore(release): v0.2.0"
+git tag v0.2.0 && git push origin main v0.2.0
+```
+
+The Release workflow builds, runs every test and publishes the release with its notes. The site is deployed by
+Coolify ([docs/deploy.md](docs/deploy.md)).
 
 ## Known issues
 
@@ -297,13 +368,13 @@ See [AGENTS.md](AGENTS.md) for conventions, how to add a component, and the styl
   unused `import * as React from "react"` line at the top of that file, or turn off `noUnusedLocals` in
   `tsconfig.app.json`.
 - **Next.js: a Yonkoma with `orientation="auto"` jumps at hydration.** The server cannot measure the strip, so it
-  renders the four panels in a column; once the browser measures 40rem or more, they move into a row. The layout
-  is computed in JavaScript, so a container query cannot stand in. Workaround: pass `orientation="vertical"` or
-  `"horizontal"` when you know the space, or render the strip on the client only (`next/dynamic` with
-  `ssr: false`).
+  renders the four panels in a column; once the browser measures 40rem or more, they move into a row. Workaround:
+  pass `orientation="vertical"` or `"horizontal"` when you know the space, or render the strip on the client only
+  (`next/dynamic` with `ssr: false`).
 
 ## License
 
-[MIT](LICENSE). Fonts are served by Google Fonts under the SIL Open Font License. The showcase's demo art is **AI-generated**: "Mapless", a series invented for this repo (two
-covers, two pages, a portrait and crops of them, credits in [site/public/art/CREDITS.md](site/public/art/CREDITS.md)).
-The registry items ship no image. Not affiliated with shadcn.
+[MIT](LICENSE). The fonts are under the SIL Open Font License and install from npm (Fontsource). The site's demo
+art is **AI-generated**: "Mapless", a series invented for this repo (credits in
+[site/public/art/CREDITS.md](site/public/art/CREDITS.md)). The registry items ship no image. Not affiliated with
+shadcn.
