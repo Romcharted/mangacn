@@ -1,5 +1,5 @@
 // The README's pictures, taken from the built site (run after `npm run build`):
-//   docs/hero.png, docs/hero-dark.png   the home page at 1280 × 800, light and dark
+//   docs/hero.png                       the home page at 1280 × 800, light
 //   docs/demo.gif                       a short tour: a button is hit, the examples change, a component page
 // Frames are screenshots taken while Playwright drives the page; Python's Pillow assembles the GIF.
 //
@@ -22,13 +22,13 @@ const docs = new URL("../docs/", import.meta.url).pathname
 const browser = await chromium.launch()
 const size = { width: 1280, height: 800 }
 
-// Hero, light and dark
-for (const scheme of ["light", "dark"]) {
-  const page = await browser.newPage({ viewport: size, colorScheme: scheme, reducedMotion: "reduce" })
+// Hero, light only (the README shows the same picture in GitHub's dark theme)
+{
+  const page = await browser.newPage({ viewport: size, colorScheme: "light", reducedMotion: "reduce" })
   await page.goto(base)
   await page.waitForSelector('[data-manga="button"]')
   await page.waitForTimeout(1200)
-  await page.screenshot({ path: join(docs, scheme === "light" ? "hero.png" : "hero-dark.png") })
+  await page.screenshot({ path: join(docs, "hero.png") })
   await page.close()
 }
 
@@ -96,4 +96,4 @@ out[0].save(sys.argv[2], save_all=True, append_images=out[1:], duration=[f["ms"]
 const r = spawnSync("python3", ["-c", python, join(dir, "frames.json"), join(docs, "demo.gif")], { stdio: "inherit" })
 rmSync(dir, { recursive: true, force: true })
 if (r.status !== 0) process.exit(1)
-console.log(`docs/hero.png, docs/hero-dark.png and docs/demo.gif (${frames.length} frames) written`)
+console.log(`docs/hero.png and docs/demo.gif (${frames.length} frames) written`)

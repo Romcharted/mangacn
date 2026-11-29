@@ -15,10 +15,7 @@ speed lines, and one accent colour you choose.
 [llms.txt](https://mangacn.romain-sonnet.fr/llms.txt)
 
 <a href="https://mangacn.romain-sonnet.fr/">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.png" />
-    <img src="docs/hero.png" alt="The mangacn site: “shadcn/ui, inked like a manga.” next to a manga page of a girl in goggles, a sleeping cat and a “Hit me!” burst" />
-  </picture>
+  <img src="docs/hero.png" alt="The mangacn site: “shadcn/ui, inked like a manga.” next to a manga page of a girl in goggles, a sleeping cat and a “Hit me!” burst" />
 </a>
 
 mangacn does not fork shadcn. Each restyled component is a thin file that imports **your** shadcn component,

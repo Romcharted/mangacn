@@ -32,7 +32,7 @@ npm run dev        # the showcase, with hot reload
 | `npm run test:install` | Fresh Vite + shadcn projects (Radix and Base UI) install the built registry: Button alone, then every item; typecheck, build, render |
 | `npm test` | `check` + `test:install` (what CI runs) |
 | `npm run shots` | Screenshots at 375/800/1280/1440 px, light and dark; reports horizontal overflow |
-| `npm run media` | The README's pictures: `docs/hero.png`, `docs/hero-dark.png` and `docs/demo.gif`, from the built site |
+| `npm run media` | The README's pictures: `docs/hero.png` and `docs/demo.gif`, from the built site |
 
 Never edit `registry.json`, `registry/items/base.json` or `llms.txt` by hand: they are generated.
 
