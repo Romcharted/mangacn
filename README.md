@@ -22,7 +22,7 @@ mangacn does not fork shadcn. Each restyled component is a thin file that import
 adds classes and `data-*` attributes, and re-exports it with the same props. So it works whether your project is
 built on Radix or on Base UI, and your own fixes to a shadcn component carry over.
 
-![The “Hit me!” button is hit twice and the page flashes to its negative with a “DON!”, then three examples (an AI chat, a landing page, a catalog) and the Speech Bubble page](docs/demo.gif)
+![The mangacn trailer: “shadcn/ui” stamped “Inked like a manga”, a strip of manga pieces (magazine covers, character cards, a ranking list) read panel by panel, speech bubbles over a manga panel, then the logo](docs/demo.gif)
 
 ## Quick start
 
@@ -334,8 +334,11 @@ npm run check          # every item complete, every page of the built site rende
 npm run test:install   # fresh Vite projects (Radix and Base UI) install the built registry and render it
 npm test               # check + test:install
 npm run shots          # screenshots of the built site (light and dark)
-npm run media          # this README's pictures (docs/hero*.png, docs/demo.gif) from the built site
+npm run media          # this README's home screenshot (docs/hero.png) from the built site
 ```
+
+The trailer and `docs/demo.gif` are made with [Remotion](https://www.remotion.dev/) in [video/](video/), from the
+kit's own components; see [video/README.md](video/README.md).
 
 The site is a single-page app; `npm run build` also writes one HTML page per address
 (`scripts/prerender.mjs`) with its own title, description, structured data and text, plus `sitemap.xml` and
