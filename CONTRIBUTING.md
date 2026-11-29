@@ -27,9 +27,12 @@ npm run dev        # the showcase, with hot reload
 | --- | --- |
 | `npm run sync` | Rebuilds the `base` item from `registry/manga/base/mangacn.css`, assembles `registry.json`, writes `llms.txt` and the README list |
 | `npm run typecheck` | TypeScript |
-| `npm run check` | Every item complete: files, meta, demo, llms.txt, README, built JSON |
-| `npm run build` | sync + typecheck + site build + `shadcn build` |
+| `npm run build` | sync + typecheck + site build + one static page per address (`prerender`) + `shadcn build` |
+| `npm run check` | Every item complete (files, meta, demo, llms.txt, README, built JSON), every page of the built site renders |
+| `npm run test:install` | Fresh Vite + shadcn projects (Radix and Base UI) install the built registry: Button alone, then every item; typecheck, build, render |
+| `npm test` | `check` + `test:install` (what CI runs) |
 | `npm run shots` | Screenshots at 375/800/1280/1440 px, light and dark; reports horizontal overflow |
+| `npm run media` | The README's pictures: `docs/hero.png`, `docs/hero-dark.png` and `docs/demo.gif`, from the built site |
 
 Never edit `registry.json`, `registry/items/base.json` or `llms.txt` by hand: they are generated.
 
@@ -55,9 +58,24 @@ Never edit `registry.json`, `registry/items/base.json` or `llms.txt` by hand: th
       segments; touch: small controls carry `touch-hit`.
 - [ ] Reduced motion: only base animations, which stop under `prefers-reduced-motion`.
 - [ ] `States` shows every variant × state (rest, hover, focus, pressed, disabled, error, loading as relevant).
-- [ ] `npm run build` and `npm run check` pass.
+- [ ] `npm run build` and `npm test` pass (CI runs both on every pull request).
 - [ ] No copied artwork, characters or panels: demo art is drawn for the kit.
 - [ ] Commits follow the conventional format (`feat(tabs): …`, `fix(select): …`), one component per commit.
+
+## Releasing
+
+Maintainers only. Write what changed under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md) as you go, then:
+
+```bash
+npm run release -- 0.2.0                 # [Unreleased] becomes [0.2.0] with the date; version in package.json
+git commit -am "chore(release): v0.2.0"
+git tag v0.2.0
+git push origin main v0.2.0
+```
+
+The tag starts the Release workflow: it checks that the tag matches `package.json`, builds, runs every test and
+publishes the GitHub release with that CHANGELOG section and the registry files. Then press Deploy in Coolify
+([docs/deploy.md](docs/deploy.md)) so the site shows the new version.
 
 ## Reporting a bug
 

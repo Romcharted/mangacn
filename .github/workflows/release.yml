@@ -1,0 +1,43 @@
+name: Release
+
+# Pushing a tag vX.Y.Z (after `node scripts/release.mjs prepare X.Y.Z`, see CONTRIBUTING.md) builds and checks
+# the registry, then publishes the GitHub release with the CHANGELOG section of that version.
+# Putting the site online stays a manual Deploy in Coolify.
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Browser for the checks
+        run: npx playwright-core install --with-deps chromium
+      - name: The tag matches package.json
+        run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+      - run: npm run build
+      - run: npm run check
+      - run: npm run test:install
+      - name: Release notes from CHANGELOG.md
+        run: node scripts/release.mjs notes "$GITHUB_REF_NAME" > notes.md
+      - name: Registry files
+        run: cd site/dist && zip -qr "../../mangacn-registry-$GITHUB_REF_NAME.zip" r
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            --title "mangacn $GITHUB_REF_NAME" \
+            --notes-file notes.md \
+            --verify-tag \
+            "mangacn-registry-$GITHUB_REF_NAME.zip"

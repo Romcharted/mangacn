@@ -19,7 +19,8 @@
     "check:items": "node scripts/check-items.mjs",
     "check:site": "node scripts/check-site.mjs",
     "test:install": "node scripts/test-install.mjs",
-    "test": "npm run check && npm run test:install"
+    "test": "npm run check && npm run test:install",
+    "release": "node scripts/release.mjs prepare"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
