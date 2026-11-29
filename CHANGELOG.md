@@ -6,6 +6,8 @@ tested state of `main`; tags mark releases (see README, "Releases").
 
 ## [Unreleased]
 
+## [1.0.0] — 2026-11-29
+
 The first release: the whole shadcn/ui set redrawn in ink and screentone, manga pieces, and full interfaces.
 Works with Radix or Base UI; one command installs an item and only what it needs.
 
@@ -37,4 +39,5 @@ Works with Radix or Base UI; one command installs an item and only what it needs
   impact lines now go inside the child element.
 - Touch screens: small controls (Checkbox, Radio, Switch, Toggle, Button) get a 44 px hit area (`touch-hit`).
 
-[Unreleased]: https://github.com/Romcharted/mangacn/commits/main
+[Unreleased]: https://github.com/Romcharted/mangacn/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/Romcharted/mangacn/releases/tag/v1.0.0
