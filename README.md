@@ -337,9 +337,6 @@ npm run shots          # screenshots of the built site (light and dark)
 npm run media          # this README's home screenshot (docs/hero.png) from the built site
 ```
 
-The trailer and `docs/demo.gif` are made with [Remotion](https://www.remotion.dev/) in [video/](video/), from the
-kit's own components; see [video/README.md](video/README.md).
-
 The site is a single-page app; `npm run build` also writes one HTML page per address
 (`scripts/prerender.mjs`) with its own title, description, structured data and text, plus `sitemap.xml` and
 `robots.txt`, so search engines and AI crawlers read every page. See [AGENTS.md](AGENTS.md) for conventions and

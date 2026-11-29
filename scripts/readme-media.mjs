@@ -1,6 +1,5 @@
 // The README's home screenshot, taken from the built site (run after `npm run build`):
 //   docs/hero.png   the home page at 1280 × 800, light (the README shows it in GitHub's dark theme too)
-// The trailer and docs/demo.gif are made with Remotion in video/ (see video/README.md).
 //
 //   node scripts/readme-media.mjs [url]   default: serves site/dist with vite preview
 import { join } from "node:path"
