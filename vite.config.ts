@@ -56,6 +56,8 @@ export default defineConfig({
   // .env files live at the repository root, next to package.json (the Vite root is ./site)
   envDir: r("."),
   plugins: [react(), tailwindcss(), siteUrl],
+  // site/src/visits.ts counts visits only on this host
+  define: { "import.meta.env.VITE_SITE_HOST": JSON.stringify(new URL(SITE_URL).hostname) },
   css: { postcss: { plugins: [forceStates] } },
   resolve: {
     alias: {

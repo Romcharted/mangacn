@@ -8,6 +8,10 @@ text for search engines and AI crawlers), `sitemap.xml`, `robots.txt`, `llms.txt
 It is live at <https://mangacn.romain-sonnet.fr/>, deployed with Coolify. Statistics go to Umami on
 `stats.romain-sonnet.fr` (site « mangacn »; the id is in `.env.production`).
 
+Only visits on the `SITE_URL` host are counted: local builds, previews and automated browsers (prerender, tests)
+send nothing. To leave out your own visits, open the live site once with `?umami=off` in each browser you use;
+`?umami=on` counts that browser again.
+
 ## Coolify (the live site)
 
 Coolify builds the [Dockerfile](../Dockerfile) from the GitHub repository (branch `main`): Node runs
