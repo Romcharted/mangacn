@@ -18,13 +18,15 @@ export const BASE = (() => {
 /** A site address from a route: to("docs/components/button") → "/docs/components/button". */
 export const to = (route: string) => BASE + route.replace(/^\/+/, "")
 
-/** The current route, without the base nor slashes at the ends: "", "docs", "docs/components/button". */
-function readRoute() {
-  let path = decodeURIComponent(location.pathname)
+/** The route of a path, without the base nor slashes at the ends: "", "docs", "docs/components/button". */
+export function routeOf(pathname: string) {
+  let path = decodeURIComponent(pathname)
   if (path.startsWith(BASE)) path = path.slice(BASE.length)
   else if (path + "/" === BASE) path = ""
   return path.replace(/^\/+|\/+$/g, "").replace(/(^|\/)index\.html$/, "")
 }
+
+const readRoute = () => routeOf(location.pathname)
 
 let route = readRoute()
 const listeners = new Set<() => void>()
@@ -68,6 +70,17 @@ export function legacy(hash: string, isItem: (name: string) => "component" | "bl
   return null
 }
 
+type Go = (target: string) => void
+let intercept: Go | null = null
+
+/** Lets the app run something around a link click that changes page (a page transition). Returns the stop function. */
+export function interceptLinks(go: Go) {
+  intercept = go
+  return () => {
+    if (intercept === go) intercept = null
+  }
+}
+
 let started = false
 function start() {
   if (started) return
@@ -88,7 +101,9 @@ function start() {
     // Files next to the site (llms.txt, r/button.json, art/…) open as files.
     if (/\.[a-z0-9]+$/i.test(url.pathname)) return
     e.preventDefault()
-    navigate(url.pathname + url.search + url.hash)
+    const target = url.pathname + url.search + url.hash
+    if (intercept) intercept(target)
+    else navigate(target)
   })
 }
 

@@ -1,4 +1,6 @@
-import { lazy, useEffect, type ReactNode } from "react"
+import { lazy, useEffect, useState, type ReactNode } from "react"
+import { LoadingScreen } from "@registry/manga/signature/loading-screen"
+import { useSceneTransition } from "@registry/manga/signature/scene-transition"
 import { DocsLayout } from "./docs/layout"
 import { SiteHeader } from "./header"
 import { Home } from "./home"
@@ -6,7 +8,7 @@ import { InterfacePage, InterfaceView } from "./interfaces"
 import { Deferred } from "./load-error"
 import { usePrefs } from "./prefs"
 import { GITHUB_URL, items } from "./registry"
-import { legacy, navigate, to, useRoute } from "./router"
+import { interceptLinks, legacy, navigate, routeOf, to, useRoute } from "./router"
 import { track } from "./visits"
 
 /*
@@ -46,11 +48,19 @@ const DOC_PAGES: Record<string, React.ComponentType> = {
   "docs/components": ComponentsIndex,
 }
 
-/** A still placeholder while a chunk loads: a fine frame, no spinner, no layout jump for small parts. */
-export function Loading({ className = "min-h-64" }: { className?: string }) {
+/**
+ * A whole page loading: the kit's LoadingScreen. It shows only if the page takes more than 300 ms, so a fast
+ * load never flashes it; until then the space is held empty.
+ */
+function PageLoading() {
+  const [shown, setShown] = useState(false)
+  useEffect(() => {
+    const id = setTimeout(() => setShown(true), 300)
+    return () => clearTimeout(id)
+  }, [])
   return (
-    <div role="status" className={`grid place-items-center border-ink-fine font-letter text-sm uppercase ${className}`}>
-      Inking…
+    <div aria-busy="true" className="mt-6 h-[60vh] min-h-64">
+      {shown && <LoadingScreen sfx="カリカリ" label="Loading the page" message="Inking the page…" />}
     </div>
   )
 }
@@ -58,10 +68,32 @@ export function Loading({ className = "min-h-64" }: { className?: string }) {
 // A page loaded on demand: a placeholder while it loads, a Reload panel if it fails (see load-error.tsx).
 function Lazy({ route, children }: { route: string; children: ReactNode }) {
   return (
-    <Deferred resetKey={route} className="mt-6 min-h-[60vh]" fallback={<Loading className="mt-6 min-h-[60vh]" />}>
+    <Deferred resetKey={route} className="mt-6 min-h-[60vh]" fallback={<PageLoading />}>
       {children}
     </Deferred>
   )
+}
+
+/** The part of the site a route belongs to: "", "docs", "examples", "studio", "legal". */
+const sectionOf = (route: string) => route.split("/")[0]
+
+/**
+ * Moving to another part of the site (home, docs, examples, studio…) by a link turns the page with the kit's
+ * SceneTransition: four ink panels drop, the page changes while the screen is covered, then they lift. Inside a
+ * part (one doc page to the next), back and forward, and under reduced motion, the page changes at once.
+ */
+function usePageTurn() {
+  const { play, transition } = useSceneTransition({ variant: "panels", hold: 1 })
+  useEffect(
+    () =>
+      interceptLinks((target) => {
+        const next = routeOf(new URL(target, location.href).pathname)
+        if (sectionOf(next) === sectionOf(routeOf(location.pathname))) navigate(target)
+        else void play(() => navigate(target))
+      }),
+    [play],
+  )
+  return transition
 }
 
 const kindOf = (name: string) => {
@@ -137,6 +169,7 @@ function Page({ route }: { route: string }) {
 export function App() {
   const [prefs, set] = usePrefs()
   const route = useRoute()
+  const pageTurn = usePageTurn()
 
   useEffect(() => {
     addEventListener("hashchange", redirectLegacy)
@@ -156,6 +189,7 @@ export function App() {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
+      {pageTurn}
       <SiteHeader route={route} prefs={prefs} set={set} />
       <main id="main">
         <Page route={route} />
