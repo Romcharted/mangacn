@@ -21,9 +21,33 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
  * the dialog is the manga Dialog (pop in three steps, G5) and its case is the palette itself.
  */
 
-function Command({ className, ...props }: React.ComponentProps<typeof ShadcnCommand>) {
+/*
+ * cmdk scrolls its first item into view right after it mounts. For a palette drawn in the page below the fold,
+ * that drags the whole page down to it on arrival. That first scroll is skipped: the first item already sits at
+ * the top of the list. Later scrolls (arrow keys, typing) are untouched.
+ */
+function useNoScrollOnMount(root: React.RefObject<HTMLDivElement | null>) {
+  React.useLayoutEffect(() => {
+    const marks = Array.from(root.current?.querySelectorAll<HTMLElement>("[cmdk-item], [cmdk-group-heading]") ?? [])
+    for (const el of marks) el.scrollIntoView = () => {}
+    // cmdk runs its scroll in the render that follows this one, before the next frame
+    const frame = requestAnimationFrame(() => {
+      for (const el of marks) delete (el as Partial<HTMLElement>).scrollIntoView
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [root])
+}
+
+function Command({ className, ref, ...props }: React.ComponentProps<typeof ShadcnCommand>) {
+  const root = React.useRef<HTMLDivElement | null>(null)
+  useNoScrollOnMount(root)
   return (
     <ShadcnCommand
+      ref={(node) => {
+        root.current = node
+        if (typeof ref === "function") ref(node)
+        else if (ref) ref.current = node
+      }}
       data-manga="command"
       className={cn(
         "ink-case relative flex size-full flex-col overflow-visible! rounded-(--radius)! bg-background! p-1 text-base text-foreground ring-0 shadow-none!",

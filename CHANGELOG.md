@@ -6,6 +6,11 @@ tested state of `main`; tags mark releases (see README, "Releases").
 
 ## [Unreleased]
 
+### Fixed
+
+- **Command**: a palette drawn in the page no longer scrolls the whole page down to it when it mounts (cmdk
+  scrolls its first item into view on mount).
+
 ## [1.0.0] — 2026-11-29
 
 The first release: the whole shadcn/ui set redrawn in ink and screentone, manga pieces, and full interfaces.
